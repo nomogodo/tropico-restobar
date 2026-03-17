@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Trópico Restobar - Alicante. Desayunos, comidas y cenas en Playa de San Juan. Tapas, carnes, mariscos y el mejor ambiente tropical.">
+    <title>Trópico Restobar | Sabor Tropical en Alicante - Playa de San Juan</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Montserrat:wght@200;300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --color-primary: #1B4332;
+            --color-secondary: #FF6B35;
+            --color-accent: #F7B801;
+            --color-cream: #FDF6E3;
+            --color-white: #FFFFFF;
+            --color-dark: #081c15;
+            --color-gray: #6B7280;
+            --gradient-tropical: linear-gradient(135deg, #1B4332 0%, #2D6A4F 50%, #FF6B35 100%);
+            --gradient-gold: linear-gradient(135deg, #F7B801 0%, #FFD700 50%, #F7B801 100%);
+            --gradient-sunset: linear-gradient(135deg, #FF6B35 0%, #F7931E 50%, #F7B801 100%);
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --font-accent: 'Cormorant Garamond', serif;
+            --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-soft: 0 10px 40px -10px rgba(0,0,0,0.1);
+            --shadow-bold: 0 25px 50px -12px rgba(0,0,0,0.25);
+            --shadow-gold: 0 10px 40px -10px rgba(247, 184, 1, 0.5);
+            --radius-md: 12px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --radius-full: 9999px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { font-size: 16px; scroll-behavior: smooth; }
+        body { font-family: var(--font-body); color: var(--color-dark); background: var(--color-cream); line-height: 1.6; overflow-x: hidden; }
+
+        /* PRELOADER */
+        .preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--color-dark); z-index: 100000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .preloader.hidden { transform: translateY(-100%); }
+        .preloader-logo {
+            font-family: var(--font-display); font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 700; color: var(--color-accent); letter-spacing: 0.2em;
+            margin-bottom: 2rem; opacity: 0; animation: fadeInScale 1.5s ease forwards 0.5s;
+        }
+        .preloader-tagline {
+            font-family: var(--font-accent); font-size: 1.5rem; color: var(--color-secondary);
+            font-style: italic; opacity: 0; animation: fadeIn 1s ease forwards 1s;
+        }
+        .preloader-bar {
+            width: 300px; height: 3px; background: rgba(247, 184, 1, 0.2);
+            margin-top: 3rem; border-radius: var(--radius-full); overflow: hidden;
+            opacity: 0; animation: fadeIn 1s ease forwards 1.3s;
+        }
+        .preloader-progress {
+            height: 100%; width: 0%; background: var(--gradient-gold);
+            animation: loadProgress 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards 1.5s;
+        }
+        @keyframes loadProgress { to { width: 100%; } }
+        @keyframes fadeInScale { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; padding: 2rem 0;
+            z-index: 1000; transition: all 0.6s var(--transition-smooth);
+        }
+        .navbar.scrolled {
+            padding: 1rem 0; background: rgba(8, 28, 21, 0.95);
+            backdrop-filter: blur(20px); box-shadow: var(--shadow-bold);
+        }
+        .navbar-container {
+            max-width: 1600px; margin: 0 auto; padding: 0 4rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .navbar-brand {
+            display: flex; align-items: center; gap: 1rem; text-decoration: none;
+        }
+        .navbar-logo-icon {
+            width: 60px; height: 60px; background: var(--gradient-gold);
+            border-radius: var(--radius-md); display: flex; align-items: center;
+            justify-content: center; font-size: 2rem; color: var(--color-dark);
+            transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        .navbar-brand:hover .navbar-logo-icon { transform: rotate(360deg) scale(1.1); }
+        .navbar-logo-text {
+            font-family: var(--font-display); font-size: 2rem; font-weight: 700;
+            color: var(--color-white); letter-spacing: 0.1em;
+        }
+        .navbar-logo-text span { color: var(--color-secondary); }
+        .navbar-menu { display: flex; list-style: none; gap: 3rem; align-items: center; }
+        .navbar-link {
+            font-family: var(--font-body); font-size: 0.875rem; font-weight: 600;
+            letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-white);
+            text-decoration: none; position: relative; padding: 0.5rem 0;
+            transition: color 0.3s;
+        }
+        .navbar-link::before {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+            background: var(--gradient-gold); transition: width 0.5s var(--transition-smooth);
+        }
+        .navbar-link:hover { color: var(--color-accent); }
+        .navbar-link:hover::before { width: 100%; }
+        .navbar-cta {
+            padding: 1.25rem 3rem; background: var(--gradient-sunset);
+            color: var(--color-white); border: none; border-radius: var(--radius-full);
+            font-family: var(--font-body); font-weight: 700; font-size: 0.875rem;
+            letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+            transition: all 0.5s var(--transition-smooth); text-decoration: none;
+            display: inline-block; position: relative; overflow: hidden;
+        }
+        .navbar-cta::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s;
+        }
+        .navbar-cta:hover::before { left: 100%; }
+        .navbar-cta:hover { transform: translateY(-3px); box-shadow: var(--shadow-gold); }
+        .navbar-toggle {
+            display: none; flex-direction: column; gap: 6px; background: none;
+            border: none; cursor: pointer; padding: 0.5rem; z-index: 10;
+        }
+        .navbar-toggle span {
+            display: block; width: 35px; height: 3px; background: var(--color-white);
+            transition: all 0.3s var(--transition-smooth); border-radius: 2px;
+        }
+        .navbar-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(8px, 8px); }
+        .navbar-toggle.active span:nth-child(2) { opacity: 0; }
+        .navbar-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
+
+        /* HERO */
+        .hero {
+            position: relative; height: 100vh; min-height: 900px;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; background: var(--color-dark);
+        }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(27,67,50,0.95) 0%, rgba(255,107,53,0.9) 100%);
+            z-index: 1;
+        }
+        .hero-bg-image {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1920&q=80') center/cover;
+            opacity: 0.3; z-index: 0;
+        }
+        .hero-content {
+            position: relative; z-index: 3; text-align: center;
+            max-width: 1400px; padding: 0 4rem;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 1rem;
+            padding: 1rem 2.5rem; background: rgba(247, 184, 1, 0.15);
+            border: 2px solid rgba(247, 184, 1, 0.4); border-radius: var(--radius-full);
+            font-family: var(--font-body); font-size: 0.9rem; font-weight: 600;
+            letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-accent);
+            margin-bottom: 3rem; opacity: 0; transform: translateY(40px);
+            animation: fadeInUp 1s ease forwards 0.5s;
+        }
+        .hero-title {
+            font-family: var(--font-display); font-size: clamp(3.5rem, 12vw, 9rem);
+            font-weight: 900; line-height: 0.9; color: var(--color-white);
+            margin-bottom: 2rem; letter-spacing: 0.02em;
+        }
+        .hero-title-line { display: block; overflow: hidden; }
+        .hero-title-inner {
+            display: block; transform: translateY(100%); opacity: 0;
+            animation: revealText 1.4s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+        }
+        .hero-title-line:nth-child(1) .hero-title-inner { animation-delay: 1s; }
+        .hero-title-line:nth-child(2) .hero-title-inner {
+            animation-delay: 1.2s;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        @keyframes revealText { to { transform: translateY(0); opacity: 1; } }
+        .hero-subtitle {
+            font-family: var(--font-accent); font-size: clamp(1.5rem, 3vw, 2.25rem);
+            font-style: italic; color: var(--color-cream); max-width: 800px;
+            margin: 0 auto 2rem; opacity: 0; animation: fadeInUp 1s ease forwards 1.6s;
+        }
+        .hero-location {
+            display: flex; align-items: center; justify-content: center;
+            gap: 1rem; font-family: var(--font-body); font-size: 1.1rem;
+            color: var(--color-white); margin-bottom: 3rem;
+            opacity: 0; animation: fadeIn 1s ease forwards 1.8s;
+        }
+        .hero-location i { color: var(--color-secondary); font-size: 1.5rem; }
+        .hero-cta-group {
+            display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+            opacity: 0; animation: fadeInUp 1s ease forwards 2s;
+        }
+        .btn {
+            padding: 1.5rem 4rem; font-family: var(--font-body);
+            font-weight: 700; font-size: 0.9rem; letter-spacing: 0.15em;
+            text-transform: uppercase; text-decoration: none; border: none;
+            border-radius: var(--radius-full); cursor: pointer;
+            transition: all 0.6s var(--transition-smooth); display: inline-flex;
+            align-items: center; gap: 1rem; position: relative; overflow: hidden;
+        }
+        .btn-primary {
+            background: var(--gradient-sunset); color: var(--color-white);
+            box-shadow: 0 10px 30px -10px rgba(255, 107, 53, 0.5);
+        }
+        .btn-primary:hover { transform: translateY(-5px); box-shadow: var(--shadow-gold); }
+        .btn-outline {
+            background: transparent; color: var(--color-white);
+            border: 3px solid rgba(247, 184, 1, 0.5);
+        }
+        .btn-outline:hover {
+            background: var(--color-white); color: var(--color-dark);
+            border-color: var(--color-white);
+        }
+        .hero-scroll {
+            position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%);
+            z-index: 3; display: flex; flex-direction: column; align-items: center;
+            gap: 1rem; color: var(--color-white); font-size: 0.8rem;
+            letter-spacing: 0.3em; text-transform: uppercase;
+            opacity: 0; animation: fadeIn 1s ease forwards 2.3s;
+        }
+        .hero-scroll-line {
+            width: 2px; height: 80px;
+            background: linear-gradient(to bottom, var(--color-accent), transparent);
+            animation: scrollLine 2.5s ease-in-out infinite;
+        }
+        @keyframes scrollLine {
+            0%, 100% { transform: scaleY(1); opacity: 1; }
+            50% { transform: scaleY(0.4); opacity: 0.4; }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* SECCIONES - FIX CRÍTICO: .reveal visible por defecto */
+        .section { padding: 8rem 0; position: relative; }
+        .container { max-width: 1600px; margin: 0 auto; padding: 0 4rem; }
+        .section-header { text-align: center; margin-bottom: 5rem; }
+        .section-label {
+            font-family: var(--font-body); font-size: 0.9rem; font-weight: 700;
+            letter-spacing: 0.3em; text-transform: uppercase; color: var(--color-secondary);
+            margin-bottom: 1.5rem; display: block;
+        }
+        .section-title {
+            font-family: var(--font-display); font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 800; color: var(--color-primary); line-height: 1;
+        }
+        /* FIX: reveal visible por defecto, animación opcional */
+        .reveal {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s ease;
+        }
+        .reveal.animate {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        .reveal.animate.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* INTRO */
+        .intro { background: var(--color-cream); overflow: hidden; }
+        .intro-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+        }
+        .intro-image-wrapper {
+            position: relative; overflow: hidden; border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-bold);
+        }
+        .intro-image {
+            width: 100%; height: 600px; object-fit: cover;
+            transition: transform 1s var(--transition-smooth);
+        }
+        .intro-image-wrapper:hover .intro-image { transform: scale(1.08); }
+        .intro-image-frame {
+            position: absolute; top: -30px; left: -30px; right: 30px; bottom: 30px;
+            border: 3px solid var(--color-accent); z-index: -1;
+            transition: all 0.6s var(--transition-smooth);
+        }
+        .intro-image-wrapper:hover .intro-image-frame {
+            top: -40px; left: -40px; right: 40px; bottom: 40px;
+        }
+        .intro-badge {
+            position: absolute; bottom: 50px; right: -50px;
+            background: var(--gradient-gold); padding: 2.5rem;
+            border-radius: var(--radius-lg); text-align: center;
+            box-shadow: var(--shadow-bold);
+        }
+        .intro-badge-number {
+            font-family: var(--font-display); font-size: 4rem; font-weight: 800;
+            color: var(--color-dark); display: block; line-height: 1;
+        }
+        .intro-badge-text { font-size: 0.95rem; color: var(--color-dark); font-weight: 600; }
+        .intro-content { padding: 2rem 0; }
+        .intro-label {
+            font-family: var(--font-body); font-size: 0.9rem; font-weight: 700;
+            letter-spacing: 0.3em; text-transform: uppercase; color: var(--color-secondary);
+            margin-bottom: 2rem; display: block;
+        }
+        .intro-title {
+            font-family: var(--font-display); font-size: clamp(3rem, 5vw, 4.5rem);
+            font-weight: 800; color: var(--color-primary); line-height: 1.1;
+            margin-bottom: 2.5rem;
+        }
+        .intro-title span { color: var(--color-secondary); font-style: italic; }
+        .intro-text {
+            font-family: var(--font-accent); font-size: 1.35rem;
+            line-height: 1.9; color: var(--color-gray); margin-bottom: 2.5rem;
+        }
+        .intro-features {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 4rem;
+        }
+        .intro-feature { display: flex; align-items: flex-start; gap: 1.5rem; }
+        .intro-feature-icon {
+            width: 60px; height: 60px; background: var(--gradient-tropical);
+            border-radius: var(--radius-md); display: flex; align-items: center;
+            justify-content: center; color: var(--color-white);
+            font-size: 1.5rem; flex-shrink: 0;
+        }
+        .intro-feature-content h4 {
+            font-family: var(--font-body); font-size: 1.1rem;
+            font-weight: 700; color: var(--color-primary); margin-bottom: 0.75rem;
+        }
+        .intro-feature-content p { font-size: 0.95rem; color: var(--color-gray); line-height: 1.7; }
+
+        /* EXPERIENCIA */
+        .experience { background: var(--color-dark); }
+        .experience .section-title { color: var(--color-white); }
+        .experience-tabs {
+            display: flex; justify-content: center; gap: 1.5rem;
+            margin-bottom: 4rem; flex-wrap: wrap;
+        }
+        .experience-tab {
+            padding: 1.25rem 3rem; background: transparent;
+            border: 2px solid rgba(247, 184, 1, 0.3); border-radius: var(--radius-full);
+            font-family: var(--font-body); font-size: 0.9rem; font-weight: 700;
+            letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-gray);
+            cursor: pointer; transition: all 0.6s var(--transition-smooth);
+        }
+        .experience-tab.active, .experience-tab:hover {
+            background: var(--gradient-gold); color: var(--color-dark);
+            border-color: var(--color-accent);
+        }
+        .experience-content {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+        }
+        .experience-image {
+            position: relative; overflow: hidden; border-radius: var(--radius-xl);
+        }
+        .experience-image img {
+            width: 100%; height: 500px; object-fit: cover;
+            transition: transform 1s var(--transition-smooth);
+        }
+        .experience-image:hover img { transform: scale(1.08); }
+        .experience-text h3 {
+            font-family: var(--font-display); font-size: 3rem;
+            font-weight: 700; color: var(--color-white); margin-bottom: 2rem;
+        }
+        .experience-text p {
+            font-family: var(--font-accent); font-size: 1.3rem;
+            line-height: 1.8; color: var(--color-gray); margin-bottom: 2rem;
+        }
+        .experience-list { list-style: none; margin-bottom: 2.5rem; }
+        .experience-list li {
+            display: flex; align-items: center; gap: 1.25rem;
+            padding: 1rem 0; border-bottom: 1px solid rgba(247, 184, 1, 0.2);
+            color: var(--color-cream); font-size: 1.05rem;
+        }
+        .experience-list li i { color: var(--color-secondary); font-size: 1.25rem; }
+
+        /* GALERÍA */
+        .gallery { background: var(--color-cream); }
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 2rem; margin-top: 4rem;
+        }
+        .gallery-item {
+            position: relative; overflow: hidden; border-radius: var(--radius-lg);
+            cursor: pointer; aspect-ratio: 4/3;
+        }
+        .gallery-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(8,28,21,0.9), transparent);
+            display: flex; flex-direction: column; justify-content: flex-end;
+            padding: 2rem; opacity: 0; transition: opacity 0.5s ease;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-category {
+            font-family: var(--font-body); font-size: 0.8rem;
+            font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+            color: var(--color-secondary); margin-bottom: 0.75rem;
+        }
+        .gallery-title {
+            font-family: var(--font-display); font-size: 1.75rem;
+            font-weight: 700; color: var(--color-white);
+        }
+
+        /* MENÚ */
+        .menu-section { background: var(--gradient-tropical); }
+        .menu-section .section-title { color: var(--color-white); }
+        .menu-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 4rem;
+        }
+        .menu-category-block {
+            background: rgba(255,255,255,0.08);
+            border: 2px solid rgba(247, 184, 1, 0.2); border-radius: var(--radius-xl);
+            padding: 3rem;
+        }
+        .menu-category-header {
+            display: flex; align-items: center; gap: 1.25rem;
+            margin-bottom: 2.5rem; padding-bottom: 1.5rem;
+            border-bottom: 2px solid rgba(247, 184, 1, 0.3);
+        }
+        .menu-category-icon {
+            width: 60px; height: 60px; background: var(--gradient-gold);
+            border-radius: var(--radius-md); display: flex; align-items: center;
+            justify-content: center; font-size: 1.75rem; color: var(--color-dark);
+        }
+        .menu-category-title {
+            font-family: var(--font-display); font-size: 2rem;
+            font-weight: 700; color: var(--color-white);
+        }
+        .menu-item {
+            margin-bottom: 2rem; padding-bottom: 2rem;
+            border-bottom: 2px dashed rgba(247, 184, 1, 0.2);
+        }
+        .menu-item:last-child { border-bottom: none; }
+        .menu-item-header {
+            display: flex; justify-content: space-between;
+            align-items: baseline; margin-bottom: 0.75rem;
+        }
+        .menu-item-title {
+            font-family: var(--font-display); font-size: 1.35rem;
+            font-weight: 600; color: var(--color-white);
+        }
+        .menu-item-price {
+            font-family: var(--font-body); font-size: 1.25rem;
+            font-weight: 800; color: var(--color-accent);
+        }
+        .menu-item-description {
+            font-family: var(--font-accent); font-size: 1.1rem;
+            color: rgba(255,255,255,0.8); line-height: 1.6;
+        }
+        .menu-item-tags { display: flex; gap: 0.5rem; margin-top: 1rem; }
+        .menu-tag {
+            padding: 0.35rem 0.85rem; background: rgba(247, 184, 1, 0.2);
+            border: 1px solid rgba(247, 184, 1, 0.4); border-radius: var(--radius-full);
+            font-size: 0.75rem; font-weight: 600; color: var(--color-accent);
+            text-transform: uppercase; letter-spacing: 0.05em;
+        }
+
+        /* CONTACTO */
+        .contact { background: var(--color-cream); }
+        .contact-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+        }
+        .contact-info h3 {
+            font-family: var(--font-display); font-size: clamp(2.5rem, 4vw, 4rem);
+            font-weight: 800; color: var(--color-primary); margin-bottom: 2rem;
+            line-height: 1.1;
+        }
+        .contact-info > p {
+            font-family: var(--font-accent); font-size: 1.3rem;
+            color: var(--color-gray); margin-bottom: 3rem; line-height: 1.8;
+        }
+        .contact-item {
+            display: flex; align-items: flex-start; gap: 1.5rem; margin-bottom: 2.5rem;
+        }
+        .contact-icon {
+            width: 60px; height: 60px; background: var(--gradient-sunset);
+            border-radius: var(--radius-md); display: flex; align-items: center;
+            justify-content: center; font-size: 1.5rem; color: var(--color-white);
+            flex-shrink: 0;
+        }
+        .contact-content h4 {
+            font-family: var(--font-body); font-size: 1rem;
+            font-weight: 700; color: var(--color-primary);
+            margin-bottom: 0.5rem; letter-spacing: 0.05em;
+        }
+        .contact-content p, .contact-content a {
+            font-size: 1rem; color: var(--color-gray);
+            text-decoration: none; line-height: 1.7; transition: color 0.3s;
+        }
+        .contact-content a:hover { color: var(--color-secondary); }
+        .hours-table {
+            width: 100%; margin-top: 1rem; background: var(--color-white);
+            border-radius: var(--radius-md); overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+        .hours-table tr { border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .hours-table tr:last-child { border-bottom: none; }
+        .hours-table td { padding: 1rem 1.25rem; }
+        .hours-table td:first-child { font-weight: 700; color: var(--color-primary); }
+        .hours-table td:last-child { text-align: right; color: var(--color-gray); }
+        .contact-cta-box {
+            background: var(--gradient-tropical); padding: 3.5rem;
+            border-radius: var(--radius-xl); text-align: center;
+            box-shadow: var(--shadow-bold);
+        }
+        .contact-cta-box i {
+            font-size: 4rem; color: var(--color-accent); margin-bottom: 1.5rem;
+        }
+        .contact-cta-box h3 {
+            font-family: var(--font-display); font-size: 2.25rem;
+            color: var(--color-white); margin-bottom: 1.25rem;
+        }
+        .contact-cta-box p {
+            font-family: var(--font-accent); font-size: 1.2rem;
+            color: rgba(255,255,255,0.9); margin-bottom: 2rem;
+        }
+
+        /* TESTIMONIOS */
+        .testimonials { background: var(--color-dark); }
+        .testimonials .section-title { color: var(--color-white); }
+        .testimonials-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem; margin-top: 4rem;
+        }
+        .testimonial-card {
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(247, 184, 1, 0.2);
+            border-radius: var(--radius-xl); padding: 3rem;
+        }
+        .testimonial-rating { display: flex; gap: 0.5rem; margin-bottom: 2rem; }
+        .testimonial-rating i { color: var(--color-accent); font-size: 1.25rem; }
+        .testimonial-text {
+            font-family: var(--font-accent); font-size: 1.4rem;
+            line-height: 1.8; color: var(--color-cream);
+            margin-bottom: 2rem; font-style: italic;
+        }
+        .testimonial-author { display: flex; align-items: center; gap: 1.5rem; }
+        .testimonial-avatar {
+            width: 70px; height: 70px; border-radius: 50%;
+            background: var(--gradient-gold); display: flex; align-items: center;
+            justify-content: center; font-family: var(--font-display);
+            font-size: 1.75rem; font-weight: 700; color: var(--color-dark);
+        }
+        .testimonial-info h4 {
+            font-family: var(--font-body); font-size: 1.2rem;
+            font-weight: 700; color: var(--color-white); margin-bottom: 0.3rem;
+        }
+        .testimonial-info span { font-size: 0.9rem; color: var(--color-gray); }
+        .testimonial-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.5rem 1rem; background: rgba(247, 184, 1, 0.15);
+            border: 1px solid rgba(247, 184, 1, 0.4);
+            border-radius: var(--radius-full); font-size: 0.8rem;
+            font-weight: 600; color: var(--color-accent); margin-top: 1rem;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--color-dark); color: var(--color-white);
+            padding: 5rem 0 2.5rem; border-top: 3px solid var(--color-accent);
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem; margin-bottom: 4rem;
+        }
+        .footer-brand .navbar-logo-text { font-size: 2.25rem; margin-bottom: 1.5rem; }
+        .footer-brand p {
+            font-family: var(--font-accent); font-size: 1.1rem;
+            line-height: 1.8; color: rgba(255,255,255,0.7); margin-bottom: 2rem;
+        }
+        .footer-social { display: flex; gap: 1rem; }
+        .footer-social a {
+            width: 50px; height: 50px; border: 2px solid rgba(247, 184, 1, 0.3);
+            border-radius: var(--radius-md); display: flex; align-items: center;
+            justify-content: center; color: var(--color-accent);
+            font-size: 1.25rem; transition: all 0.5s ease;
+        }
+        .footer-social a:hover {
+            background: var(--gradient-gold); border-color: var(--color-accent);
+            color: var(--color-dark); transform: translateY(-3px);
+        }
+        .footer-column h4 {
+            font-family: var(--font-body); font-size: 1rem;
+            font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+            color: var(--color-white); margin-bottom: 2rem;
+        }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 1rem; }
+        .footer-links a {
+            color: rgba(255,255,255,0.6); text-decoration: none;
+            font-size: 0.95rem; transition: all 0.4s ease;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+        }
+        .footer-links a::before { content: '→'; opacity: 0; transition: opacity 0.3s; }
+        .footer-links a:hover { color: var(--color-accent); padding-left: 0.5rem; }
+        .footer-links a:hover::before { opacity: 1; }
+        .footer-bottom {
+            padding-top: 2.5rem; border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 2rem;
+        }
+        .footer-bottom p { color: rgba(255,255,255,0.5); font-size: 0.9rem; }
+        .footer-bottom a { color: var(--color-accent); text-decoration: none; }
+
+        /* RESPONSIVE */
+        @media (max-width: 1200px) {
+            .intro-grid, .experience-content, .menu-grid, .contact-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 992px) {
+            .navbar-menu {
+                position: fixed; top: 0; right: -100%; width: 100%; height: 100vh;
+                background: var(--color-dark); flex-direction: column;
+                justify-content: center; align-items: center; gap: 2.5rem;
+                transition: right 0.6s ease;
+            }
+            .navbar-menu.active { right: 0; }
+            .navbar-toggle { display: flex; }
+            .navbar-cta { display: none; }
+            .container { padding: 0 2rem; }
+            .hero { min-height: 800px; }
+            .intro-features { grid-template-columns: 1fr; }
+            .experience-tabs { gap: 1rem; }
+            .experience-tab { padding: 1rem 2rem; font-size: 0.85rem; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .section { padding: 5rem 0; }
+            .hero-title { font-size: 3rem; }
+            .hero-subtitle { font-size: 1.25rem; }
+            .btn { padding: 1.25rem 3rem; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-logo">TRÓPICO</div>
+        <div class="preloader-tagline">Restobar • Alicante</div>
+        <div class="preloader-bar"><div class="preloader-progress"></div></div>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="#" class="navbar-brand">
+                <div class="navbar-logo-icon">🌴</div>
+                <div class="navbar-logo-text">TRÓPICO <span>RESTOBAR</span></div>
+            </a>
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="#inicio" class="navbar-link">Inicio</a></li>
+                <li><a href="#nosotros" class="navbar-link">Nosotros</a></li>
+                <li><a href="#experiencia" class="navbar-link">Experiencia</a></li>
+                <li><a href="#carta" class="navbar-link">Carta</a></li>
+                <li><a href="#galeria" class="navbar-link">Galería</a></li>
+                <li><a href="#contacto" class="navbar-link">Contacto</a></li>
+            </ul>
+            <a href="tel:+34965123456" class="navbar-cta">
+                <i class="fas fa-phone"></i> Reservar
+            </a>
+            <button class="navbar-toggle" id="navbarToggle" aria-label="Menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+        <div class="hero-bg"></div>
+        <div class="hero-bg-image"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-sun"></i>
+                <span>Abierto Todos los Días • 8:00 - 23:00</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="hero-title-line"><span class="hero-title-inner">SABOR</span></span>
+                <span class="hero-title-line"><span class="hero-title-inner">TROPICAL</span></span>
+            </h1>
+            <p class="hero-subtitle">
+                Donde el Mediterráneo se encuentra con el trópico. 
+                Desayunos, comidas y cenas en Playa de San Juan.
+            </p>
+            <div class="hero-location">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Av. de la Costa Blanca 112, Alicante</span>
+            </div>
+            <div class="hero-cta-group">
+                <a href="#carta" class="btn btn-primary">
+                    <i class="fas fa-utensils"></i> Ver Carta
+                </a>
+                <a href="#contacto" class="btn btn-outline">
+                    <i class="fas fa-phone"></i> Contactar
+                </a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <div class="hero-scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Intro -->
+    <section class="intro section" id="nosotros">
+        <div class="container">
+            <div class="intro-grid">
+                <div class="intro-image-wrapper reveal">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000&q=80" alt="Trópico Restobar Interior" class="intro-image">
+                    <div class="intro-image-frame"></div>
+                    <div class="intro-badge">
+                        <span class="intro-badge-number">5.0</span>
+                        <span class="intro-badge-text">★ Rating<br>Top Rated</span>
+                    </div>
+                </div>
+                <div class="intro-content">
+                    <span class="intro-label reveal">Nuestra Esencia</span>
+                    <h2 class="intro-title reveal">
+                        Unimos lo <span>esencial</span>: El sabor y los buenos momentos
+                    </h2>
+                    <p class="intro-text reveal">
+                        En Trópico Restobar creamos un espacio único donde la cocina 
+                        mediterránea se fusiona con toques tropicales. Desde desayunos 
+                        hasta cenas, te ofrecemos una experiencia gastronómica completa 
+                        en el corazón de Playa de San Juan.
+                    </p>
+                    <p class="intro-text reveal">
+                        Producto fresco, ambiente acogedor y el mejor servicio para 
+                        que cada visita sea especial.
+                    </p>
+                    <div class="intro-features">
+                        <div class="intro-feature reveal">
+                            <div class="intro-feature-icon"><i class="fas fa-coffee"></i></div>
+                            <div class="intro-feature-content">
+                                <h4>Desayunos Todo el Día</h4>
+                                <p>Desde las 8:00h, empieza tu día con energía</p>
+                            </div>
+                        </div>
+                        <div class="intro-feature reveal">
+                            <div class="intro-feature-icon"><i class="fas fa-fish"></i></div>
+                            <div class="intro-feature-content">
+                                <h4>Producto Fresco</h4>
+                                <p>Marisco y pescado del día seleccionado</p>
+                            </div>
+                        </div>
+                        <div class="intro-feature reveal">
+                            <div class="intro-feature-icon"><i class="fas fa-wine-glass"></i></div>
+                            <div class="intro-feature-content">
+                                <h4>Ambiente Restobar</h4>
+                                <p>Cocina y cócteles en un mismo lugar</p>
+                            </div>
+                        </div>
+                        <div class="intro-feature reveal">
+                            <div class="intro-feature-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="intro-feature-content">
+                                <h4>Playa de San Juan</h4>
+                                <p>Ubicación privilegiada frente al mar</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiencia -->
+    <section class="experience section" id="experiencia">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Vive la Experiencia</span>
+                <h2 class="section-title">Sabores que Enamoran</h2>
+            </div>
+            <div class="experience-tabs reveal">
+                <button class="experience-tab active" data-tab="desayunos"><i class="fas fa-coffee"></i> Desayunos</button>
+                <button class="experience-tab" data-tab="tapas"><i class="fas fa-drumstick-bite"></i> Tapas</button>
+                <button class="experience-tab" data-tab="carnes"><i class="fas fa-steak"></i> Carnes</button>
+                <button class="experience-tab" data-tab="mariscos"><i class="fas fa-fish"></i> Mariscos</button>
+            </div>
+            <div class="experience-content">
+                <div class="experience-image reveal">
+                    <img src="https://images.unsplash.com/photo-1533089862017-5614ecb352ae?w=1000&q=80" alt="Desayunos" id="expImage">
+                </div>
+                <div class="experience-text reveal" id="expText">
+                    <h3>Desayunos Completos</h3>
+                    <p>
+                        Empieza tu día con energía. Desde las 8:00h te ofrecemos 
+                        desayunos completos con producto fresco y de calidad. 
+                        Tostadas, tortillas, huevos y mucho más.
+                    </p>
+                    <ul class="experience-list">
+                        <li><i class="fas fa-check-circle"></i> Tortilla de patatas casera</li>
+                        <li><i class="fas fa-check-circle"></i> Tostadas con tomate y aceite</li>
+                        <li><i class="fas fa-check-circle"></i> Huevos rotos con jamón</li>
+                        <li><i class="fas fa-check-circle"></i> Café de especialidad</li>
+                    </ul>
+                    <a href="#contacto" class="btn btn-primary">
+                        <i class="fas fa-clock"></i> Abierto desde 8:00h
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería -->
+    <section class="gallery section" id="galeria">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Galería</span>
+                <h2 class="section-title">Momentos Trópico</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000&q=80" alt="Interior">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Ambiente</span>
+                        <h3 class="gallery-title">Espacio Acogedor</h3>
+                    </div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=1000&q=80" alt="Paella">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Especialidad</span>
+                        <h3 class="gallery-title">Arroces y Paellas</h3>
+                    </div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1534080564583-6be75777b70a?w=1000&q=80" alt="Mariscos">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Mariscos</span>
+                        <h3 class="gallery-title">Pescado Fresco</h3>
+                    </div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1000&q=80" alt="Terraza">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Terraza</span>
+                        <h3 class="gallery-title">Vistas al Mar</h3>
+                    </div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=1000&q=80" alt="Carnes">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Carnes</span>
+                        <h3 class="gallery-title">Cortes Premium</h3>
+                    </div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=1000&q=80" alt="Postres">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Postres</span>
+                        <h3 class="gallery-title">Dulce Final</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menú -->
+    <section class="menu-section section" id="carta">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Nuestra Carta</span>
+                <h2 class="section-title">Propuestas Deliciosas</h2>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-category-block reveal">
+                    <div class="menu-category-header">
+                        <div class="menu-category-icon"><i class="fas fa-drumstick-bite"></i></div>
+                        <h3 class="menu-category-title">Entrantes y Tapas</h3>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Tequeños (6 uds)</h4>
+                            <span class="menu-item-price">8€</span>
+                        </div>
+                        <p class="menu-item-description">Cheese sticks venezolanos</p>
+                        <div class="menu-item-tags"><span class="menu-tag">Popular</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Croquetas (6 uds)</h4>
+                            <span class="menu-item-price">12€</span>
+                        </div>
+                        <p class="menu-item-description">Rabo de toro, parmesano y bacon, jamón, gamba al ajillo</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Gambas al Ajillo</h4>
+                            <span class="menu-item-price">14€</span>
+                        </div>
+                        <p class="menu-item-description">Gambas frescas salteadas con ajo</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Patatas Bravas</h4>
+                            <span class="menu-item-price">6,50€</span>
+                        </div>
+                        <p class="menu-item-description">Spicy potatoes con salsa brava</p>
+                    </div>
+                </div>
+                <div class="menu-category-block reveal">
+                    <div class="menu-category-header">
+                        <div class="menu-category-icon"><i class="fas fa-steak"></i></div>
+                        <h3 class="menu-category-title">Carnes</h3>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Secreto a la Plancha</h4>
+                            <span class="menu-item-price">16€</span>
+                        </div>
+                        <p class="menu-item-description">Secreto ibérico a la plancha</p>
+                        <div class="menu-item-tags"><span class="menu-tag">#3 Fav</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Carrillada Estofada</h4>
+                            <span class="menu-item-price">16€</span>
+                        </div>
+                        <p class="menu-item-description">Carrillera de cerdo estofada</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Entrecot Trinchado</h4>
+                            <span class="menu-item-price">22,50€</span>
+                        </div>
+                        <p class="menu-item-description">Entrecot de ternera a la plancha</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Pechuga de Pollo</h4>
+                            <span class="menu-item-price">13€</span>
+                        </div>
+                        <p class="menu-item-description">Pechuga de pollo a la plancha</p>
+                        <div class="menu-item-tags"><span class="menu-tag">#2 Fav</span></div>
+                    </div>
+                </div>
+                <div class="menu-category-block reveal">
+                    <div class="menu-category-header">
+                        <div class="menu-category-icon"><i class="fas fa-fish"></i></div>
+                        <h3 class="menu-category-title">Del Mar</h3>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Pulpo a la Plancha</h4>
+                            <span class="menu-item-price">22€</span>
+                        </div>
+                        <p class="menu-item-description">Pulpo fresco a la plancha</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Calamar a la Plancha</h4>
+                            <span class="menu-item-price">22€</span>
+                        </div>
+                        <p class="menu-item-description">Calamar fresco a la plancha</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Atún a la Plancha</h4>
+                            <span class="menu-item-price">16€</span>
+                        </div>
+                        <p class="menu-item-description">Atún rojo fresco a la plancha</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Zamburiñas (8 uds)</h4>
+                            <span class="menu-item-price">18€</span>
+                        </div>
+                        <p class="menu-item-description">Zamburiñas frescas a la plancha</p>
+                    </div>
+                </div>
+                <div class="menu-category-block reveal">
+                    <div class="menu-category-header">
+                        <div class="menu-category-icon"><i class="fas fa-leaf"></i></div>
+                        <h3 class="menu-category-title">Ensaladas</h3>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Ensalada Trópico</h4>
+                            <span class="menu-item-price">13,50€</span>
+                        </div>
+                        <p class="menu-item-description">Mix de lechuga, tomate, huevo, pollo crujiente, queso, cebolla deshidratada y salsa de yogurt</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Ensalada Especial</h4>
+                            <span class="menu-item-price">10,50€</span>
+                        </div>
+                        <p class="menu-item-description">Mix de lechuga, tomate, cebolla, maíz, zanahoria, huevo, atún, aceitunas</p>
+                        <div class="menu-item-tags"><span class="menu-tag">#1 Fav</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Ensalada de Rulo</h4>
+                            <span class="menu-item-price">12,50€</span>
+                        </div>
+                        <p class="menu-item-description">Mix de lechuga, tomate, frutos secos, rulo de cabra, bálsamo de módena</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="contact section" id="contacto">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <span class="section-label" style="display:block;margin-bottom:1.5rem;">Contacto</span>
+                    <h3>Visítanos en Playa de San Juan</h3>
+                    <p>
+                        Estamos en la mejor ubicación de Alicante, frente al mar. 
+                        Te esperamos para vivir una experiencia gastronómica única.
+                    </p>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-content">
+                            <h4>Ubicación</h4>
+                            <p>Av. de la Costa Blanca 112<br>03540 Alicante (Playa de San Juan)</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div class="contact-content">
+                            <h4>Horario</h4>
+                            <table class="hours-table">
+                                <tr><td>Domingo</td><td>8:00 - 23:00</td></tr>
+                                <tr><td>Lunes - Miércoles</td><td>8:00 - 15:30</td></tr>
+                                <tr><td>Jueves - Sábado</td><td>8:00 - 23:00</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-utensils"></i></div>
+                        <div class="contact-content">
+                            <h4>Servicios</h4>
+                            <p>Desayunos • Comidas • Cenas • Takeaway • UberEats</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-cta-box reveal">
+                    <i class="fas fa-phone-volume"></i>
+                    <h3>¿Tienes Hambre?</h3>
+                    <p>Llámanos y haz tu reserva o pedido para llevar</p>
+                    <a href="tel:+34965123456" class="btn btn-primary" style="font-size:1.1rem;padding:1.5rem 3.5rem;">
+                        <i class="fas fa-phone"></i> +34 965 123 456
+                    </a>
+                    <p style="margin-top:1.5rem;font-size:0.9rem;color:rgba(255,255,255,0.7);">
+                        <i class="fab fa-uber"></i> También disponible en UberEats
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="testimonials section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Testimonios</span>
+                <h2 class="section-title">Lo Que Dicen Nuestros Clientes</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "El mejor sitio para desayunar en Playa de San Juan. Las tortillitas de camarón están espectaculares y el ambiente es genial."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MR</div>
+                        <div class="testimonial-info">
+                            <h4>María R.</h4>
+                            <span>Alicante</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-badge"><i class="fas fa-check-circle"></i> Cliente Habitual</div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "La ensalada Trópico es increíble. Producto fresco, buen servicio y precios muy razonables. ¡Totalmente recomendable!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JL</div>
+                        <div class="testimonial-info">
+                            <h4>Juan L.</h4>
+                            <span>Valencia</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-badge"><i class="fas fa-check-circle"></i> Cliente Verificado</div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "El secreto a la plancha estaba en su punto perfecto. Ambiente tropical y acogedor. Volveremos seguro."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">CP</div>
+                        <div class="testimonial-info">
+                            <h4>Carmen P.</h4>
+                            <span>Murcia</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-badge"><i class="fas fa-check-circle"></i> Cliente Verificado</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="navbar-logo-text">TRÓPICO <span>RESTOBAR</span></div>
+                    <p>
+                        Unimos lo esencial: El sabor y los buenos momentos. 
+                        Desayunos, comidas y cenas en Playa de San Juan, Alicante.
+                    </p>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/tropico.restobar/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                        <a href="https://wa.me/34965123456"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Explorar</h4>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#experiencia">Experiencia</a></li>
+                        <li><a href="#carta">Carta</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Servicios</h4>
+                    <ul class="footer-links">
+                        <li><a href="#contacto">Reservas</a></li>
+                        <li><a href="#">Takeaway</a></li>
+                        <li><a href="#">UberEats</a></li>
+                        <li><a href="#">Eventos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Aviso Legal</a></li>
+                        <li><a href="#">Privacidad</a></li>
+                        <li><a href="#">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Trópico Restobar. Todos los derechos reservados.</p>
+                <p>Diseñado con <i class="fas fa-heart" style="color:var(--color-secondary)"></i> por MesaWeb Studio</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== PRELOADER =====
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                if (preloader) {
+                    preloader.classList.add('hidden');
+                    setTimeout(() => {
+                        preloader.style.display = 'none';
+                        initAnimations();
+                    }, 600);
+                }
+            }, 2000);
+        });
+
+        // ===== FALLBACK: Mostrar todo si GSAP falla =====
+        function showAllContent() {
+            document.querySelectorAll('.reveal').forEach(el => {
+                el.classList.remove('animate');
+                el.style.opacity = '1';
+                el.style.transform = 'none';
+            });
+        }
+
+        // ===== INICIALIZACIÓN =====
+        function initAnimations() {
+            // Verificar si GSAP está disponible
+            if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+                console.log('⚠️ GSAP no cargado - mostrando contenido sin animaciones');
+                showAllContent();
+                initBasicFeatures();
+                return;
+            }
+
+            // Registrar GSAP plugins
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Animaciones reveal con GSAP
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach((element, index) => {
+                element.classList.add('animate');
+                gsap.fromTo(element, 
+                    { opacity: 0, y: 40 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.8,
+                        ease: 'power2.out',
+                        scrollTrigger: {
+                            trigger: element,
+                            start: 'top 90%',
+                            toggleActions: 'play none none none'
+                        }
+                    }
+                );
+            });
+
+            initBasicFeatures();
+            console.log('✅ Trópico Restobar - Web cargada con animaciones');
+        }
+
+        // ===== FUNCIONES BÁSICAS (siempre funcionan) =====
+        function initBasicFeatures() {
+            // Navbar scroll effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Mobile menu
+            const navbarToggle = document.getElementById('navbarToggle');
+            const navbarMenu = document.getElementById('navbarMenu');
+            if (navbarToggle) {
+                navbarToggle.addEventListener('click', () => {
+                    navbarToggle.classList.toggle('active');
+                    navbarMenu.classList.toggle('active');
+                });
+                document.querySelectorAll('.navbar-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navbarToggle.classList.remove('active');
+                        navbarMenu.classList.remove('active');
+                    });
+                });
+            }
+
+            // Experience tabs
+            const tabs = document.querySelectorAll('.experience-tab');
+            const expData = {
+                desayunos: {
+                    title: 'Desayunos Completos',
+                    text: 'Empieza tu día con energía. Desde las 8:00h te ofrecemos desayunos completos con producto fresco y de calidad.',
+                    image: 'https://images.unsplash.com/photo-1533089862017-5614ecb352ae?w=1000&q=80',
+                    items: ['Tortilla de patatas casera', 'Tostadas con tomate', 'Huevos rotos con jamón', 'Café de especialidad']
+                },
+                tapas: {
+                    title: 'Tapas y Entrantes',
+                    text: 'Las mejores tapas para compartir. Producto fresco, recetas tradicionales y toques innovadores.',
+                    image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=1000&q=80',
+                    items: ['Tequeños venezolanos', 'Croquetas variadas', 'Gambas al ajillo', 'Patatas bravas']
+                },
+                carnes: {
+                    title: 'Carnes Premium',
+                    text: 'Cortes seleccionados de la mejor calidad. A la plancha, braseadas o estofadas.',
+                    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=1000&q=80',
+                    items: ['Secreto ibérico', 'Carrillada estofada', 'Entrecot trinchado', 'Pechuga de pollo']
+                },
+                mariscos: {
+                    title: 'Del Mar',
+                    text: 'Pescado y marisco fresco del día. Preparados de forma sencilla para respetar su sabor.',
+                    image: 'https://images.unsplash.com/photo-1534080564583-6be75777b70a?w=1000&q=80',
+                    items: ['Pulpo a la plancha', 'Calamar fresco', 'Atún rojo', 'Zamburiñas']
+                }
+            };
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabName = tab.dataset.tab;
+                    const data = expData[tabName];
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    const expText = document.getElementById('expText');
+                    const expImage = document.getElementById('expImage');
+                    
+                    // Transición simple sin GSAP
+                    expText.style.transition = 'opacity 0.3s';
+                    expText.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        expText.querySelector('h3').textContent = data.title;
+                        expText.querySelector('p').textContent = data.text;
+                        const list = expText.querySelector('.experience-list');
+                        list.innerHTML = data.items.map(item => `<li><i class="fas fa-check-circle"></i>${item}</li>`).join('');
+                        expImage.src = data.image;
+                        expText.style.opacity = '1';
+                    }, 300);
+                });
+            });
+
+            // Galería hover effect (CSS ya lo hace, pero añadimos click para mobile)
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const overlay = this.querySelector('.gallery-overlay');
+                    if (overlay) {
+                        overlay.style.opacity = overlay.style.opacity === '1' ? '0' : '1';
+                    }
+                });
+            });
+        }
+
+        // Iniciar si el documento ya está listo
+        if (document.readyState === 'complete') {
+            setTimeout(initAnimations, 100);
+        }
+    </script>
+</body>
+</html>
